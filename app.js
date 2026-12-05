@@ -407,6 +407,10 @@ const game = {
   history: [],
 };
 
+function leadInSeconds() {
+  return Math.round(Number($('leadin-slider').value) * 10) / 10;
+}
+
 function sliderIdx() {
   return Number($('duration-slider').value);
 }
@@ -486,8 +490,10 @@ async function playClip() {
     const started = waitForState((s) => !s.paused, 1500).catch(() => {});
     await player.resume();
     await started;
-    animateProgress(seconds);
-    await sleep(seconds * 1000);
+    // The lead-in buffer is free extra time, to make up for silence at the start of a song.
+    const total = seconds + leadInSeconds();
+    animateProgress(total);
+    await sleep(total * 1000);
   } catch (e) {
     setStatus(`Playback problem: ${e.message}`, true);
   } finally {
@@ -718,6 +724,8 @@ function render() {
   // Slider readout
   $('duration-label').textContent = fmtDur(DURATIONS[idx]);
   $('duration-points').textContent = POINTS[idx];
+  const lead = leadInSeconds();
+  $('leadin-label').textContent = lead ? `+${lead.toFixed(1)}s` : 'Off';
   [...$('ticks').children].forEach((el, i) => el.classList.toggle('active', i === idx));
 
   // Card
@@ -842,6 +850,10 @@ function bindEvents() {
     if (player && !game.busy) player.setVolume(userVolume());
   });
   $('random-start').addEventListener('change', () => store.set('randomStart', $('random-start').checked));
+  $('leadin-slider').addEventListener('input', () => {
+    store.set('leadIn', $('leadin-slider').value);
+    render();
+  });
   $('reset-btn').addEventListener('click', resetScore);
 
   document.addEventListener('keydown', (e) => {
@@ -870,6 +882,8 @@ function bindEvents() {
 }
 
 function restoreSettings() {
+  const leadIn = store.get('leadIn');
+  if (leadIn != null) $('leadin-slider').value = leadIn;
   const vol = store.get('volume');
   if (vol != null) $('volume').value = vol;
   $('random-start').checked = !!store.get('randomStart');

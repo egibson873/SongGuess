@@ -36,6 +36,8 @@ Then open http://127.0.0.1:8888/ in Chrome, Edge or Firefox.
 
 The scoring buttons are: Got both = 100%, Song only = 50%, Artist only = 50%, Missed = 0.
 
+**Lead-in buffer** (0 to 1 second, in 0.1s steps) adds free extra time to every clip without lowering the points. Use it when songs start with a moment of silence, or if very short clips seem to cut off before you hear anything.
+
 **Clip starts at** lets you choose where the clip plays from:
 - **⏮ Beginning** plays from the start of the song.
 - **🎲 Random spot** plays from a random point. Each song gets one random spot, which stays the same until you press **↻ New random spot**.
