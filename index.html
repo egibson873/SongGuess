@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SongGuess</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Song<span>Guess</span></h1>
+    <div class="user" id="user-box" hidden>
+      <span id="user-name"></span>
+      <button class="ghost small" id="logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <main id="login-view" class="center-view" hidden>
+    <div class="panel login-panel">
+      <h2>Name that tune</h2>
+      <p>Pick one of your playlists, hear a tiny slice of a random song, and guess it. The shorter the clip, the more points you get.</p>
+      <button class="primary big" id="login-btn">Log in with Spotify</button>
+      <p class="fine">Requires Spotify Premium (needed for in-browser playback).</p>
+      <p class="fine">Redirect URI this app sends (must match your Spotify dashboard exactly):<br><code id="redirect-uri"></code></p>
+    </div>
+  </main>
+
+  <!-- Game -->
+  <main id="game-view" hidden>
+    <section class="panel playlist-bar">
+      <label for="playlist-select">Playlist</label>
+      <select id="playlist-select" disabled>
+        <option>Loading playlists…</option>
+      </select>
+      <button class="secondary" id="load-playlist-btn" disabled>Use playlist</button>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <div class="layout">
+      <section class="panel stage">
+        <div class="card" id="card">
+          <div class="art" id="art">
+            <img id="art-img" alt="" hidden>
+            <div class="art-placeholder" id="art-placeholder">?</div>
+          </div>
+          <div class="meta">
+            <div class="track-title" id="track-title">Song hidden</div>
+            <div class="track-artist" id="track-artist">Artist hidden</div>
+            <div class="round-info" id="round-info">Choose a playlist to begin.</div>
+          </div>
+        </div>
+
+        <div class="duration">
+          <div class="duration-head">
+            <label for="duration-slider">Clip length</label>
+            <div class="duration-value"><strong id="duration-label">1s</strong> · <span id="duration-points">50</span> pts</div>
+          </div>
+          <input type="range" id="duration-slider" min="0" max="8" step="1" value="3">
+          <div class="ticks" id="ticks"></div>
+        </div>
+
+        <div class="start-point">
+          <span class="sp-label">Clip starts at</span>
+          <div class="segmented" role="group" aria-label="Clip start point">
+            <button id="mode-start-btn" disabled>⏮ Beginning</button>
+            <button id="mode-random-btn" disabled>🎲 Random spot</button>
+          </div>
+          <button class="secondary small" id="position-btn" disabled>↻ New random spot</button>
+          <div class="fine sp-hint" id="spot-hint"></div>
+        </div>
+
+        <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="controls">
+          <button class="primary big" id="play-btn" disabled>▶ Play clip</button>
+          <button class="primary" id="full-btn" hidden>▶ Play full song from clip</button>
+          <button class="secondary" id="reveal-btn" disabled>Reveal</button>
+          <button class="secondary" id="next-btn" disabled>New song ⟳</button>
+        </div>
+
+        <div class="scoring">
+          <div class="scoring-label">How did you do? <span class="fine">(self-scored, based on the longest clip you played)</span></div>
+          <div class="score-buttons">
+            <button class="score-btn both" data-score="both" disabled>Got both<small>100%</small></button>
+            <button class="score-btn title" data-score="title" disabled>Song only<small>50%</small></button>
+            <button class="score-btn artist" data-score="artist" disabled>Artist only<small>50%</small></button>
+            <button class="score-btn miss" data-score="miss" disabled>Missed<small>0</small></button>
+          </div>
+        </div>
+
+        <details class="settings">
+          <summary>Settings</summary>
+          <label class="row"><input type="checkbox" id="random-start"> Start new songs on a random spot instead of the beginning</label>
+          <label class="row">Volume <input type="range" id="volume" min="0" max="100" value="80"></label>
+          <p class="fine">Keyboard: <kbd>Space</kbd> play · <kbd>R</kbd> reveal · <kbd>F</kbd> full song · <kbd>B</kbd> beginning · <kbd>D</kbd> random spot · <kbd>P</kbd> new random spot · <kbd>N</kbd> new song · <kbd>1</kbd>–<kbd>4</kbd> score</p>
+        </details>
+      </section>
+
+      <aside class="panel scoreboard">
+        <div class="score-total">
+          <div class="label">Score</div>
+          <div class="value" id="score-total">0</div>
+        </div>
+        <div class="stats">
+          <div><span id="stat-rounds">0</span><label>Rounds</label></div>
+          <div><span id="stat-streak">0</span><label>Streak</label></div>
+          <div><span id="stat-best">0</span><label>Best streak</label></div>
+        </div>
+        <h3>History</h3>
+        <ol class="history" id="history"></ol>
+        <button class="ghost small" id="reset-btn">Reset score</button>
+      </aside>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="https://sdk.scdn.co/spotify-player.js"></script>
+</body>
+</html>

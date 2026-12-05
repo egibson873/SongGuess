@@ -1,0 +1,9 @@
+{
+  "name": "songguess",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-player Spotify song guessing game",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
