@@ -886,7 +886,8 @@ function restoreSettings() {
   if (leadIn != null) $('leadin-slider').value = leadIn;
   const vol = store.get('volume');
   if (vol != null) $('volume').value = vol;
-  $('random-start').checked = !!store.get('randomStart');
+  const randomStart = store.get('randomStart');
+  $('random-start').checked = randomStart == null ? true : randomStart; // Random spot is the default
 }
 
 async function main() {

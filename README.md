@@ -46,7 +46,7 @@ Before the reveal, every extra spot you actually play costs 25% of the round's p
 
 After the reveal you can still replay the clip, or press **Play full song from clip** to hear the rest of the song from the clip's start point.
 
-In **Settings** you can turn on "random start point" to hear clips from anywhere in the song instead of only the intro.
+New songs start on **Random spot** by default. To start them at the beginning instead, untick the option in **Settings**.
 
 Keyboard shortcuts: `Space` play, `R` reveal, `F` full song, `B` beginning, `D` random spot, `P` new random spot, `N` new song, `1`–`4` score.
 
