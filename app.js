@@ -221,6 +221,7 @@ async function fetchPlaylistTracks(playlistId) {
       id: t.id,
       name: t.name,
       artists: (t.artists || []).map((a) => a.name).join(', '),
+      artistList: (t.artists || []).map((a) => a.name),
       album: t.album?.name || '',
       image: t.album?.images?.[0]?.url || '',
       durationMs: t.duration_ms || 0,
@@ -421,8 +422,10 @@ function nextTrackFromDeck() {
 async function newRound() {
   if (game.busy || !game.tracks.length) return;
   game.busy = true;
+  window.Party?.onRoundEnding(); // bank party points for the song that just finished
   game.round = null; // also closes the "revealed" audio window for the previous song
   render();
+  partyNotify();
   await stopPlayback();
 
   const track = nextTrackFromDeck();
@@ -438,6 +441,7 @@ async function newRound() {
       track, startMs, randomMs, mode, heard: [], maxIdx: -1, plays: 0,
       revealed: false, scored: false, fullPlay: false, clipPlaying: false,
     };
+    window.Party?.onRoundReady();
     setStatus('Ready! Pick a clip length and press Play.');
   } catch (e) {
     console.error('[SongGuess] Cue failed:', e);
@@ -445,7 +449,13 @@ async function newRound() {
   } finally {
     game.busy = false;
     render();
+    partyNotify();
   }
+}
+
+/** Tells connected party phones that something changed (no-op in solo mode). */
+function partyNotify() {
+  window.Party?.broadcast();
 }
 
 async function playClip() {
@@ -463,6 +473,7 @@ async function playClip() {
   game.busy = true;
   round.clipPlaying = true;
   render();
+  partyNotify(); // phones now see the clip length they'd lock in at
 
   $('card').classList.add('playing');
   try {
@@ -584,6 +595,7 @@ function reveal() {
   if (!round || round.revealed) return;
   round.revealed = true;
   render();
+  partyNotify();
 }
 
 function roundWorth(round) {
@@ -592,7 +604,7 @@ function roundWorth(round) {
 
 function scoreRound(kind) {
   const round = game.round;
-  if (!round || round.scored || round.plays === 0 || game.busy) return;
+  if (!round || round.scored || round.plays === 0 || game.busy || window.Party?.on) return;
   const pts = Math.round(roundWorth(round) * SCORE_FACTORS[kind]);
 
   round.scored = true;
@@ -792,6 +804,8 @@ function render() {
     li.append(left, pts);
     list.append(li);
   }
+
+  window.Party?.render();
 }
 
 /* ===================== Wiring ===================== */
@@ -814,7 +828,8 @@ function bindEvents() {
   $('position-btn').addEventListener('click', () => changeStartPoint('random', true));
   $('next-btn').addEventListener('click', async () => {
     if (game.round && !game.round.scored && game.round.plays > 0) {
-      if (!confirm('Skip this song without scoring it?')) return;
+      const msg = window.Party?.on ? "Skip this song? Guesses for it won't count." : 'Skip this song without scoring it?';
+      if (!(window.Party?.on && game.round.revealed) && !confirm(msg)) return;
     }
     newRound();
   });

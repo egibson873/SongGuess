@@ -47,3 +47,24 @@ After the reveal you can still replay the clip, or press **Play full song from c
 In **Settings** you can turn on "random start point" to hear clips from anywhere in the song instead of only the intro.
 
 Keyboard shortcuts: `Space` play, `R` reveal, `F` full song, `B` beginning, `D` random spot, `P` new random spot, `N` new song, `1`–`4` score.
+
+## Party mode (everyone plays on their phone)
+
+1. Open the game on the laptop (connected to speakers), log in, pick a playlist, and click **Party 📱** at the top right.
+2. Everyone scans the QR code, or opens the link under it, and types their name. No Spotify account is needed on phones.
+3. Play clips from the laptop as usual. Each phone shows how long the clip has been so far.
+4. Players type the **song title** and the **artist**, and lock each one in **separately**. Each answer is worth half of the
+   clip's points at the moment it's locked, so you can lock the song early and the artist later (or the other way round).
+5. Press **Reveal**. Answers are checked automatically and forgive typos, missing "the", "&" vs "and", "(feat. …)",
+   "- Remastered", and similar. ✅ correct earns full points, ❓ close earns half, and ❌ wrong earns nothing.
+   The host can click any ✅ ❓ ❌ on the laptop to change it.
+6. Press **New song**. Points are banked and the leaderboard updates on every phone.
+
+Phones connect straight to the laptop's browser tab (PeerJS / WebRTC). A free public server only helps them find each other.
+Phones on the same Wi-Fi as the laptop connect most reliably. If the laptop page is refreshed, phones reconnect by themselves
+and scores are kept.
+
+`publicUrl` in `config.js` sets the address the QR code points to. That's the GitHub Pages site, because phones can't open
+`127.0.0.1`. The laptop itself can run the game either locally or from GitHub Pages.
+
+Run `node test-match.js` to check the answer matching.

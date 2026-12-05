@@ -34,6 +34,10 @@
         <option>Loading playlists…</option>
       </select>
       <button class="secondary" id="load-playlist-btn" disabled>Use playlist</button>
+      <div class="segmented mode-switch" role="group" aria-label="Game mode">
+        <button id="solo-mode-btn" class="active">Solo</button>
+        <button id="party-mode-btn">Party 📱</button>
+      </div>
     </section>
 
     <div id="status" class="status" role="status" aria-live="polite"></div>
@@ -90,6 +94,18 @@
           </div>
         </div>
 
+        <div class="party-guesses" id="party-guesses" hidden>
+          <div class="pg-head">
+            <h3>This round</h3>
+            <span class="fine" id="pg-summary"></span>
+          </div>
+          <table class="pg-table">
+            <thead><tr><th>Player</th><th>Song</th><th>Artist</th><th>Pts</th></tr></thead>
+            <tbody id="pg-body"></tbody>
+          </table>
+          <p class="fine" id="pg-hint"></p>
+        </div>
+
         <details class="settings">
           <summary>Settings</summary>
           <label class="row"><input type="checkbox" id="random-start"> Start new songs on a random spot instead of the beginning</label>
@@ -112,11 +128,32 @@
         <ol class="history" id="history"></ol>
         <button class="ghost small" id="reset-btn">Reset score</button>
       </aside>
+
+      <aside class="panel party-side" id="party-side" hidden>
+        <div class="room">
+          <div class="label">Room code</div>
+          <div class="room-code" id="room-code">····</div>
+          <div class="qr" id="room-qr"></div>
+          <a class="join-link" id="join-link" target="_blank" rel="noopener"></a>
+          <div class="net-status" id="net-status">Starting…</div>
+          <p class="fine warn" id="join-warning" hidden></p>
+        </div>
+        <h3>Leaderboard</h3>
+        <ol class="leaderboard" id="leaderboard"></ol>
+        <div class="party-actions">
+          <button class="ghost small" id="party-reset-btn">Reset scores</button>
+          <button class="ghost small" id="party-newroom-btn">New room code</button>
+        </div>
+      </aside>
     </div>
   </main>
 
   <script src="config.js"></script>
+  <script src="match.js"></script>
   <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="party-host.js"></script>
   <script src="https://sdk.scdn.co/spotify-player.js"></script>
 </body>
 </html>
