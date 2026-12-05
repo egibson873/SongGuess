@@ -36,7 +36,7 @@ Then open http://127.0.0.1:8888/ in Chrome, Edge or Firefox.
 
 The scoring buttons are: Got both = 100%, Song only = 50%, Artist only = 50%, Missed = 0.
 
-**Lead-in buffer** (0 to 1 second, in 0.1s steps) adds free extra time to every clip without lowering the points. Use it when songs start with a moment of silence, or if very short clips seem to cut off before you hear anything.
+**Lead-in buffer** (0 to 1 second, in 0.1s steps) adds free extra time to every clip without lowering the points. It resets to 0 for each new song. Use it when songs start with a moment of silence, or if very short clips seem to cut off before you hear anything.
 
 **Clip starts at** lets you choose where the clip plays from:
 - **⏮ Beginning** plays from the start of the song.
@@ -46,7 +46,7 @@ Before the reveal, every extra spot you actually play costs 25% of the round's p
 
 After the reveal you can still replay the clip, or press **Play full song from clip** to hear the rest of the song from the clip's start point.
 
-New songs start on **Random spot** by default. To start them at the beginning instead, untick the option in **Settings**.
+Every new song starts on **Random spot**. Press **⏮ Beginning** to switch.
 
 Keyboard shortcuts: `Space` play, `R` reveal, `F` full song, `B` beginning, `D` random spot, `P` new random spot, `N` new song, `1`–`4` score.
 

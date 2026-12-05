@@ -435,7 +435,8 @@ async function newRound() {
   const track = nextTrackFromDeck();
   // Each song gets one random spot that stays put until "New random spot" is pressed.
   const randomMs = randomStartMs(track);
-  const mode = $('random-start').checked ? 'random' : 'start';
+  const mode = 'random'; // every new song starts on its random spot
+  $('leadin-slider').value = 0; // the lead-in buffer is set per song
   const startMs = mode === 'random' ? randomMs : 0;
 
   setStatus('Cueing up a mystery song…');
@@ -766,7 +767,7 @@ function render() {
   fullBtn.textContent = round?.fullPlay ? '⏸ Pause full song' : '▶ Play full song from clip';
 
   // Start-point controls
-  const mode = round?.mode ?? ($('random-start').checked ? 'random' : 'start');
+  const mode = round?.mode ?? 'random';
   $('mode-start-btn').classList.toggle('active', mode === 'start');
   $('mode-random-btn').classList.toggle('active', mode === 'random');
   $('mode-start-btn').disabled = !ready;
@@ -849,11 +850,7 @@ function bindEvents() {
     store.set('volume', $('volume').value);
     if (player && !game.busy) player.setVolume(userVolume());
   });
-  $('random-start').addEventListener('change', () => store.set('randomStart', $('random-start').checked));
-  $('leadin-slider').addEventListener('input', () => {
-    store.set('leadIn', $('leadin-slider').value);
-    render();
-  });
+  $('leadin-slider').addEventListener('input', render);
   $('reset-btn').addEventListener('click', resetScore);
 
   document.addEventListener('keydown', (e) => {
@@ -882,12 +879,8 @@ function bindEvents() {
 }
 
 function restoreSettings() {
-  const leadIn = store.get('leadIn');
-  if (leadIn != null) $('leadin-slider').value = leadIn;
   const vol = store.get('volume');
   if (vol != null) $('volume').value = vol;
-  const randomStart = store.get('randomStart');
-  $('random-start').checked = randomStart == null ? true : randomStart; // Random spot is the default
 }
 
 async function main() {
